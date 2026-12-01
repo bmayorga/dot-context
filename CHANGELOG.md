@@ -4,6 +4,12 @@
 
 ## Unreleased
 
+### 2026-11-30 — Task-Based Context Reading
+
+Made AGENTS.md the quick guide for choosing context by task. Condensed STATUS.md to one
+entry per active initiative, with the next step and a link to its owner. The worked example
+shows how to resume from a verified checkpoint within approved scope.
+
 ### 2026-10-09 — Project-Shaped Starter Packages
 
 Separated the distribution repository from installed project context. Added Light and Complete

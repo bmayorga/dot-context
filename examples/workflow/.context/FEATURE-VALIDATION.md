@@ -15,7 +15,8 @@ Changing which fields are required or redesigning the submission flow is outside
 
 ## Checkpoints
 
-- [ ] Identify the required field and existing validation path.
+- [x] Identify the required field and existing validation path. In this example, the required
+  contact email belongs in submission validation, which runs before persistence.
 - [ ] Implement missing-field handling.
 - [ ] Verify both missing-field and valid-submission outcomes.
 

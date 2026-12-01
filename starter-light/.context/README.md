@@ -1,6 +1,12 @@
 # Context System
 
-> **How this file works:** This is the installed project's context entry point. Read it before each task, then read STATUS.md and relevant documents. Maintain the index and protocol when responsibilities change; preserve developer configuration. Project facts belong in their owning documents.
+> **How this file works:** This document owns the context index, configuration, and maintenance protocol. Read it when installing or updating context, finding the right document, checking configured rules, or maintaining context files. Keep the index and protocol current when responsibilities change. Preserve developer configuration and keep project facts in their owning documents.
+
+dot-context is where the project keeps decisions, plans, and current work so the team and
+its AI assistants can pick up where they left off.
+
+Use [AGENTS.md](../AGENTS.md) to decide what to read for a task. Check [STATUS.md](STATUS.md)
+when the task depends on active work, a handoff, or a deployment.
 
 ## Document Responsibilities
 
@@ -9,15 +15,18 @@ following the creation protocol below; register only files actually present.
 
 | Document | Responsibility | Read when | Update when |
 |---|---|---|---|
-| README.md | Discovery, authority, and maintenance protocol | Every task | The context system changes |
-| STATUS.md | Present state, active work, handoffs, blockers, risks | Every task | Present state changes |
+| README.md | Index, configuration, authority, and maintenance | Installing, finding documents, checking configured rules, or maintaining context | The context system changes |
+| [STATUS.md](STATUS.md) | Current state and next steps for active work | The task depends on active work, a handoff, or a deployment | A state, next step, or link changes |
 
 ## Start of Task
 
-1. Read AGENTS.md, this document, and STATUS.md.
-2. Select relevant references and active plans; do not read every file automatically.
-3. Inspect code, tests, and executable configuration before claiming implemented behavior.
-4. Resolve discrepancies using the authority rules below.
+1. Follow AGENTS.md and open the plans or references relevant to the task. Read STATUS.md
+   when the task depends on active work, a handoff, or a deployment.
+2. When resuming a plan, use its latest verified checkpoint and continue with the first
+   unfinished step within approved scope. Reuse recorded findings and recheck them if
+   the relevant evidence changed or is uncertain.
+3. Inspect the relevant code, tests, migrations, contracts, or executable configuration
+   before claiming implemented behavior. Resolve discrepancies using the authority rules below.
 
 ## Configuration and Template Updates
 
@@ -148,6 +157,10 @@ descriptive filename. Keep references separate from intended work and current st
 | Bounded capability | `FEATURE-<CAPABILITY>.md` | Accepted scope and implementation checkpoints need to persist across sessions |
 | Bounded execution unit | `TASK-<WORK>.md` | A fix, investigation, refactor, or implementation step needs its own handoff, decisions, or validation |
 
+When a ROADMAP and EPIC are both used, keep initiative scope and sequencing in the
+ROADMAP and the capability's checkpoints, progress, and validation evidence in the EPIC.
+Link to those details from other plans. Archive useful closed plans as historical evidence.
+
 A TASK can stand alone or support a FEATURE or EPIC. Keep routine implementation steps as
 checklist items in their existing plan. Create a separate TASK only when it benefits from
 independent context or lifecycle. A FEATURE can stand alone; neither an EPIC nor a ROADMAP
@@ -216,3 +229,7 @@ because a template exists.
 6. Follow AGENTS.md and the project's delivery policy for commits, pushes, and deployment.
 
 If documented facts did not materially change, documentation needs no update.
+
+---
+
+[dot-context](https://github.com/bmayorga/dot-context) · Created by [Byron Mayorga](https://www.linkedin.com/in/bmayorga/).

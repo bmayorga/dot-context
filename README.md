@@ -4,7 +4,7 @@
 
 **Keep your project context across AI sessions.**
 
-**Standard version:** 1.0.0 — Stable. **Starter packaging:** Unreleased.
+**Published standard:** 1.0.0 — Stable. **Starter packaging and task protocol updates:** Unreleased.
 
 Proposed by [Byron Mayorga](https://www.linkedin.com/in/bmayorga/)
 
@@ -41,7 +41,8 @@ starter-light/                    starter-complete/
 
 Copy a starter's **contents** into the project root. AGENTS.md and .context are already
 at their final relative locations; the starter wrapper stays outside the project.
-The installed .context/README.md owns the project's protocol and configuration.
+The installed AGENTS.md guides task reading. The installed .context/README.md owns the
+project's context protocol and configuration.
 The product README is documentation for adoption and distribution.
 
 ## Choose a Starter
@@ -96,8 +97,8 @@ Initialize STATUS.md from verified project facts. Show me the design
 recommendations, workflow toggle, and branch names so I can choose configuration;
 preserve existing choices. For Complete, fill useful references and remove
 unused files together with their index rows.
-Explicitly read the installed context README, verify AGENTS.md routes to it,
-check the index and local links, and summarize the files and configuration.
+Explicitly read the installed context README, verify AGENTS.md routes to the README
+and STATUS.md, check the index and local links, and summarize the files and configuration.
 ```
 
 ### AGENTS.md Integration
@@ -107,9 +108,11 @@ Each starter supplies this small block:
 ```markdown
 ## Project Context
 
-Before every task, read `.context/README.md` and follow its discovery,
-configuration, and maintenance protocol. Preserve existing project
-rules and developer-selected settings.
+Read `.context/STATUS.md` when the task depends on active work, a handoff, or a
+deployment, then follow the relevant link. For other tasks, open a known plan or
+reference directly if needed. Read `.context/README.md` to find documents, check
+configuration, or maintain context. Follow project rules and preserve developer-selected
+settings.
 ```
 
 Copy the starter AGENTS.md when none exists and fill its project rules. Otherwise merge
@@ -118,7 +121,7 @@ The product repository's own AGENTS.md is for product maintenance and is not ins
 
 ### Installation Verification
 
-- AGENTS.md routes to the actual .context/README.md, and the assistant has explicitly read it.
+- AGENTS.md routes to .context/README.md and .context/STATUS.md when relevant. The assistant has explicitly read the README during installation.
 - README.md and STATUS.md exist inside .context, with visible opening instructions.
 - STATUS.md reflects verified current state; unknown facts remain explicit.
 - The README index matches installed documents, with reading and maintenance triggers.
@@ -134,7 +137,10 @@ permission. Full interpretation and workflow rules live in each installed README
 
 Inspect the project before copying. Create missing documents, merge protocol improvements,
 and preserve developer selections, branch names, current state, history, and local extensions.
-The AGENTS routing block normally remains valid as the protocol evolves.
+If AGENTS.md still requires reading the context README or STATUS.md on every task,
+replace that routing block with the current version while preserving project rules.
+Condense existing status entries around their next steps. Move any unique details into
+the appropriate plan or reference before replacing the old entries.
 
 For older installations with context-owned design or workflow sections in AGENTS.md,
 move those sections into .context/README.md with their exact choices. Verify preservation,
@@ -210,17 +216,20 @@ MAY precede the title; it does not replace the opening instructions.
 
 #### README.md
 
-The entry point owns discovery, document responsibilities, authority rules, and maintenance.
-It MUST instruct readers to read STATUS.md next and then select relevant documents.
+The README owns the context index, configuration, authority rules, and maintenance.
+It MUST describe when to read STATUS.md and each indexed document. Consult it during
+installation, or when discovery, configuration, or context maintenance is relevant.
 Its protocol SHOULD remain project-neutral; its index MAY list project-specific documents.
 It MUST explain how to choose, create, register, maintain, and retire additional references
 and planning documents so assistants can extend context without requiring the original standard.
 
 #### STATUS.md
 
-A short snapshot of present state, active work, handoffs, blockers, risks, and next actions.
-It MUST link to detailed documents rather than duplicate their contents. Replace stale
-information in place. Completed history and detailed task lists belong elsewhere.
+A short snapshot for tasks that depend on active work, a handoff, or a deployment. Use one
+line per active initiative with its current state, next step, and a link to the detailed plan
+or tracker. Keep blockers, risks, and deployment state when they affect the next action.
+STATUS.md MUST link to detailed records rather than duplicate them. Replace stale entries
+in place and keep completed history, test results, and deployment procedures with their owners.
 
 ### Recommended Reference Documents
 
@@ -270,13 +279,16 @@ SPECS.md owns requirements and acceptance criteria. SOW.md owns approved scope, 
 milestones, and deliverables. They remain supported and MUST NOT be deleted solely to migrate.
 
 - ROADMAP-* describes a broad initiative, sequencing, dependencies, risks, and completion criteria.
-- EPIC-* describes a shared capability spanning coordinated features.
+- EPIC-* describes a shared capability spanning coordinated features and records its progress,
+  checkpoints, and validation evidence.
 - FEATURE-* describes a bounded capability, accepted scope, checkpoints, validation, and state.
 - TASK-* describes a bounded execution unit such as a fix, investigation, refactor, or
   implementation step that needs independent handoff context, decisions, or validation.
 
 Choose the smallest useful document. Do not create a full hierarchy automatically.
 A TASK MAY stand alone or support a FEATURE or EPIC; a FEATURE need not have an EPIC.
+When both a roadmap and an epic are used, link the epic to the roadmap for initiative scope
+and sequencing, and link the roadmap to the epic for capability progress and evidence.
 Routine steps SHOULD remain checklist items in an existing plan unless independent context
 or lifecycle makes a separate TASK useful. Creating a document does not approve new scope.
 Plans MUST distinguish intended work from implemented behavior and SHOULD state their
@@ -311,14 +323,18 @@ process; do not rewrite them as if locally owned.
 ### Task Protocol and AGENTS.md
 
 Projects SHOULD include a root AGENTS.md with the integration instructions in
-[the template](starter-light/AGENTS.md). Its Project Context block SHOULD route readers to
-.context/README.md without copying the protocol or context configuration. Existing coding
-and delivery rules remain in AGENTS.md. Installation SHOULD verify that the routing target
-exists, explicitly read it, and review configuration with the developer; copying the folder
-alone does not guarantee automatic discovery.
+[the template](starter-light/AGENTS.md). Its Project Context block SHOULD tell readers when to
+consult STATUS.md, when to open relevant detail directly, and when to use .context/README.md.
+Existing coding, validation, migration, and delivery rules remain in AGENTS.md. During
+installation, verify that both routing targets exist, explicitly read the context README,
+and review configuration with the developer.
 
-Before work: read AGENTS.md, then .context/README.md, then STATUS.md and relevant references
-or plans. Inspect implementation evidence before claiming implemented behavior.
+Before work, follow AGENTS.md and consult the plans or references relevant to the task.
+Read STATUS.md when the task depends on active work, a handoff, or a deployment. When
+resuming a plan, continue from its latest verified checkpoint within approved scope.
+Reuse recorded findings, rechecking them when relevant evidence has changed or is uncertain.
+Inspect the relevant code, tests, migrations, contracts, or executable configuration before
+claiming implemented behavior.
 
 After a coherent change: review which documented facts materially changed, update affected
 documents in place, reconcile plans and status, record a milestone only when durable, and
@@ -387,7 +403,7 @@ Visible ownership or lifecycle notes MAY be used without YAML.
 ### Migration from v0.1
 
 1. Add README.md and visible opening instructions to maintained documents.
-2. Route AGENTS.md through README.md instead of requiring every file on every task.
+2. Update the AGENTS.md routing block so it points to the status, plans, or references relevant to the task.
 3. Condense STATUS.md; move detailed active tasks into a suitable plan and link to it.
 4. Add operational and delivery references only where useful; retain SPECS.md and SOW.md.
 5. Preserve existing CHANGES.md lines and their order as legacy history. Add opening
@@ -398,9 +414,9 @@ Visible ownership or lifecycle notes MAY be used without YAML.
 
 ### Versioning
 
-The standard uses semantic versioning. This revision is `1.0.0`, the first stable release.
-It changes required files and the history convention relative to v0.1; adoption requires
-the migration steps above.
+The standard uses semantic versioning. The first stable release was `1.0.0`. It changed
+required files and the history convention relative to v0.1. Use the migration steps above
+when updating a v0.1 installation.
 
 Final review confirmed required files and document responsibilities, history and migration
 rules, and consistency across the standard rules, starter content, examples, and AGENTS.md
@@ -424,7 +440,7 @@ and corrections that preserve requirements increment the patch version.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for maintenance, validation, and package preparation.
 [CHANGELOG.md](CHANGELOG.md) preserves milestones and legacy history from the former internal
-context. The 1.0.0 release remains unchanged; the new distribution layout is pending publication.
+context. The 1.0.0 release remains unchanged; the new distribution layout and task protocol are pending publication.
 Package-building tools are for maintainers and are optional for adopting projects.
 
 ## License

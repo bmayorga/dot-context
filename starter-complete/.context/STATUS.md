@@ -1,19 +1,9 @@
 # Project Status
 
-> **How this file works:** Read this after README.md for the current state, active work, handoffs, and risks. Replace stale information in place and keep it short. Detailed tasks belong in active plans, implemented design in ARCHITECTURE.md, operations in DEVOPS.md, and completed milestones in CHANGES.md. This summary does not override those sources.
+> **How this file works:** Read this when a task depends on active work, a handoff, or a deployment. Replace an entry when its state, next step, or link changes. Keep detailed scope, test evidence, and deployment procedures in their owning documents.
 
-## Current State
+## Active Work
 
-<!-- Brief, verified present-state summary. -->
+Active work has not been assessed. During setup, record verified initiatives or state that none are active.
 
-## Active Work and Next Actions
-
-<!-- Link to relevant plans and state the immediate priorities. -->
-
-## Handoffs and Blockers
-
-Not assessed. Replace with verified project state during setup.
-
-## Known Risks
-
-Not assessed. Replace with verified project state during setup.
+<!-- One line per active initiative: current state, next step, and link to its plan or tracker. -->

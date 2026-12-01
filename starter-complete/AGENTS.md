@@ -4,9 +4,11 @@
 
 ## Project Context
 
-Before every task, read `.context/README.md` and follow its discovery,
-configuration, and maintenance protocol. Preserve existing project
-rules and developer-selected settings.
+Read `.context/STATUS.md` when the task depends on active work, a handoff, or a
+deployment, then follow the relevant link. For other tasks, open a known plan or
+reference directly if needed. Read `.context/README.md` to find documents, check
+configuration, or maintain context. Follow project rules and preserve developer-selected
+settings.
 
 ## Project Rules
 

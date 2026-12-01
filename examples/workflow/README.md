@@ -1,14 +1,12 @@
 # Context Workflow Example
 
-> **How to use this example:** Read this to see completed documentation and a resumable plan. Start with AGENTS.md and .context/README.md, then STATUS.md and relevant documents. All facts and approvals are hypothetical; this example is a reading reference outside the starter packages. Update it when the illustrated protocol changes.
+> **How to use this example:** Read this to see how to choose context for a task and resume an approved plan. The facts and approvals are hypothetical. Update the example when the illustrated protocol changes.
 
 ## Follow the Context
 
-1. [AGENTS.md](AGENTS.md) routes the assistant to the project protocol.
-2. [.context/README.md](.context/README.md) indexes existing documents and preserves configuration.
-3. [.context/STATUS.md](.context/STATUS.md) states that an approved validation change is pending.
-4. [.context/ARCHITECTURE.md](.context/ARCHITECTURE.md) describes the current submission boundaries.
-5. [.context/FEATURE-VALIDATION.md](.context/FEATURE-VALIDATION.md) owns scope, checkpoints, and acceptance.
+1. Start with [AGENTS.md](AGENTS.md). For a handoff, open [.context/STATUS.md](.context/STATUS.md) and follow its link to the active work.
+2. The [feature plan](.context/FEATURE-VALIDATION.md) records the validation path in its first checkpoint. Resume with missing-field handling, the first unfinished step in the approved scope.
+3. Consult [ARCHITECTURE.md](.context/ARCHITECTURE.md) if the change touches submission boundaries. Use the [context README](.context/README.md) when you need the index, configuration, or maintenance rules.
 
 The feature is deliberately pending. Approval does not prove implementation, and checked
 design recommendations do not prove that a particular architecture exists.

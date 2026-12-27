@@ -45,22 +45,21 @@ From the repository root, use PowerShell 7:
 pwsh -File scripts/build-packages.ps1
 ```
 
-This creates unversioned-release-preparation files in ignored dist/ with an unreleased suffix.
-For an approved release version, use:
+This reads the single source of truth from VERSION and creates versioned files in ignored dist/.
+For an explicitly selected version, use:
 
 ```powershell
 pwsh -File scripts/build-packages.ps1 -Version 'VERSION' -OutputDirectory './dist/release'
 ```
 
-Replace VERSION with the approved version. The builder packages each starter's contents,
+The builder packages each starter's contents,
 adds the root MIT LICENSE, includes the hidden .context directory, and refuses to replace
 existing ZIP files. It does not install, commit, tag, push, or publish.
 
 ## Release Policy
 
-The current starter distribution layout is unreleased; published v1.0.0 has the earlier source
-layout. When publication is authorized, choose the version under README.md's versioning policy,
-align metadata, validate both ZIPs, and publish them as clearly named release assets.
+The starter distribution version comes from VERSION. Update it for a release, align README.md
+and CHANGELOG.md, validate both ZIPs, and publish them as clearly named release assets.
 Keep existing tags immutable and make the asset instructions match actual downloads.
 A documentation or packaging revision does not require changes in projects already using the
 same installed protocol. Preserve the release-candidate and legacy history in CHANGELOG.md.

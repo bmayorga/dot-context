@@ -4,7 +4,7 @@
 
 **Keep your project context across AI sessions.**
 
-**Published standard:** 1.0.0 — Stable. **Starter packaging and task protocol updates:** Unreleased.
+**Standard version:** 1.0.0 — Stable. **Starter distribution:** 1.0.1 — Stable patch release.
 
 Proposed by [Byron Mayorga](https://www.linkedin.com/in/bmayorga/)
 
@@ -44,6 +44,8 @@ at their final relative locations; the starter wrapper stays outside the project
 The installed AGENTS.md guides task reading. The installed .context/README.md owns the
 project's context protocol and configuration.
 The product README is documentation for adoption and distribution.
+Each installed context README retains the author's attribution and identifies the MIT
+license so provenance remains visible after the starter is copied into a project.
 
 ## Choose a Starter
 
@@ -74,12 +76,10 @@ the files, current state is initialized, and configuration has been reviewed.
 
 ### Download Status
 
-The published [v1.0.0 release](https://github.com/bmayorga/dot-context/releases/tag/v1.0.0)
-uses the earlier templates layout. This starter layout is currently unreleased.
-Use the starter folders in a checkout containing this revision until package assets are
-published. Future package ZIPs will contain AGENTS.md, .context/, and the MIT LICENSE
-at the archive root; extract them outside the project before integrating their contents.
-The full repository source ZIP includes product documentation and the example as well.
+Download the [v1.0.1 release](https://github.com/bmayorga/dot-context/releases/tag/v1.0.1)
+and choose either starter ZIP. Each contains AGENTS.md, .context/, and the MIT LICENSE
+at the archive root; extract it outside the project before integrating its contents.
+The GitHub source ZIP includes product documentation and the worked example as well.
 The archive LICENSE accompanies dot-context's distribution; retain it with the download.
 Copy only AGENTS.md and .context into the project, preserving its own license files.
 
@@ -414,9 +414,13 @@ Visible ownership or lifecycle notes MAY be used without YAML.
 
 ### Versioning
 
-The standard uses semantic versioning. The first stable release was `1.0.0`. It changed
-required files and the history convention relative to v0.1. Use the migration steps above
-when updating a v0.1 installation.
+The installed protocol's latest stable version is `1.0.0`. Starter distribution versions
+are tracked separately in the root `VERSION` file because packaging changes do not always
+change installed protocol rules. Versioned ZIP names and release tags use `v<VERSION>`.
+The `1.0.1` starter release preserves the 1.0.0 protocol and adds the project-shaped package
+layout, task-based reading guidance, and author/license attribution in installed content.
+The first stable standard changed required files and the history convention relative to
+v0.1. Use the migration steps above when updating a v0.1 installation.
 
 Final review confirmed required files and document responsibilities, history and migration
 rules, and consistency across the standard rules, starter content, examples, and AGENTS.md
@@ -440,7 +444,7 @@ and corrections that preserve requirements increment the patch version.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for maintenance, validation, and package preparation.
 [CHANGELOG.md](CHANGELOG.md) preserves milestones and legacy history from the former internal
-context. The 1.0.0 release remains unchanged; the new distribution layout and task protocol are pending publication.
+context. The installed protocol remains at 1.0.0; starter distribution 1.0.1 is released independently.
 Package-building tools are for maintainers and are optional for adopting projects.
 
 ## License

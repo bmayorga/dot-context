@@ -3,13 +3,23 @@
 [CmdletBinding()]
 param(
     [ValidatePattern('^[0-9A-Za-z][0-9A-Za-z.-]*$')]
-    [string]$Version = 'unreleased',
+    [string]$Version,
     [string]$OutputDirectory
 )
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repositoryRoot = Split-Path -Parent $PSScriptRoot
+$versionPath = Join-Path $repositoryRoot 'VERSION'
+if (-not $Version) {
+    if (-not (Test-Path -LiteralPath $versionPath -PathType Leaf)) {
+        throw 'VERSION is missing and no explicit -Version was supplied.'
+    }
+    $Version = (Get-Content -LiteralPath $versionPath -Raw).Trim()
+}
+if ($Version -notmatch '^\d+\.\d+\.\d+$') {
+    throw "Invalid stable semantic version: $Version"
+}
 $outputRoot = if ($OutputDirectory) {
     [System.IO.Path]::GetFullPath($OutputDirectory)
 } else {

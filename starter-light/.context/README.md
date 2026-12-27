@@ -5,6 +5,10 @@
 dot-context is where the project keeps decisions, plans, and current work so the team and
 its AI assistants can pick up where they left off.
 
+This starter is part of the .context standard, proposed by [Byron Mayorga](https://www.linkedin.com/in/bmayorga/).
+The standard and these materials are licensed under the MIT License; see the distributed
+LICENSE file. Preserve this attribution and license notice when redistributing this starter.
+
 Use [AGENTS.md](../AGENTS.md) to decide what to read for a task. Check [STATUS.md](STATUS.md)
 when the task depends on active work, a handoff, or a deployment.
 

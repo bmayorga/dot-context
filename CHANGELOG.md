@@ -2,7 +2,20 @@
 
 > **How to use this file:** Read this for durable product milestones and past releases. Prepend new dated milestones below these instructions and preserve earlier entries. Current product rules and distribution status belong in README.md. The historical entries below retain their original context and file names, including the legacy v0.1 session format.
 
+## 1.0.1 — 2026-12-27
+
+Added versioned Light and Complete starter archives and preserved author attribution and
+MIT license information inside installed context. Simplified repository distribution by
+moving standard rules to the product README and retaining one worked example. Updated
+task-based reading guidance in starter AGENTS files. The installed protocol remains
+compatible with 1.0.0.
+
 ## Unreleased
+
+### 2026-12-27 — Starter Attribution
+
+Added author attribution and the MIT license notice to both installed context READMEs so
+provenance remains visible after starter content is copied into another repository.
 
 ### 2026-11-30 — Task-Based Context Reading
 

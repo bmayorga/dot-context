@@ -18,6 +18,7 @@
 - Keep README standard rules, both starters, and the worked example consistent.
 - Light includes only README and STATUS; Complete adds optional references. Plans are created for actual work.
 - Keep both starters' required documents and defaults synchronized; their indexes reflect their different contents.
+- Preserve author attribution and license notice in each starter README so provenance follows copied content.
 - Preserve existing checkbox choices, branch names, and project rules when integrating starter content.
 - Preserve history. Prepend durable product milestones to CHANGELOG.md; omit routine session bookkeeping.
 - Validate local links, index entries, obsolete references, and package contents after coherent changes.
@@ -47,6 +48,7 @@ do not adopt it here. Use existing repository workflow and developer delivery in
 - README.md: product guide, standard rules, adoption, and distribution status.
 - CONTRIBUTING.md: contribution, validation, and package-building guidance.
 - CHANGELOG.md: preserved product milestones and historical evidence.
+- VERSION: single source for the next/current starter distribution version.
 - starter-light/ and starter-complete/: contents incorporated into a project.
 - examples/workflow/: one hypothetical worked example, excluded from starter archives.
 - scripts/build-packages.ps1: optional maintainer ZIP builder.

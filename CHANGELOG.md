@@ -10,13 +10,13 @@ moving standard rules to the product README and retaining one worked example. Up
 task-based reading guidance in starter AGENTS files. The installed protocol remains
 compatible with 1.0.0.
 
+## 1.0.2 — 2026-12-28
+
+Clarified how updates preserve only verifiable preferences, documented safe migration of
+legacy context filenames including Windows case-only renames, and added a dependency-free
+validator for installed projects, both starters, and the worked example.
+
 ## Unreleased
-
-### 2026-12-27 — Safer Existing-Project Updates
-
-Clarified how updates preserve only verifiable preferences, how to handle legacy file names
-including Windows case-only renames, and added a dependency-free validator for installed
-projects, starters, and the worked example.
 
 ### 2026-12-27 — Starter Attribution
 

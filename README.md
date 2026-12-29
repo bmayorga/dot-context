@@ -4,7 +4,7 @@
 
 **Keep your project context across AI sessions.**
 
-**Standard version:** 1.0.0 — Stable. **Starter distribution:** 1.0.1 — Stable patch release.
+**Standard version:** 1.0.0 — Stable. **Starter distribution:** 1.0.2 — Stable patch release.
 
 Proposed by [Byron Mayorga](https://www.linkedin.com/in/bmayorga/)
 
@@ -76,7 +76,7 @@ the files, current state is initialized, and configuration has been reviewed.
 
 ### Download Status
 
-Download the [v1.0.1 release](https://github.com/bmayorga/dot-context/releases/tag/v1.0.1)
+Download the [v1.0.2 release](https://github.com/bmayorga/dot-context/releases/tag/v1.0.2)
 and choose either starter ZIP. Each contains AGENTS.md, .context/, and the MIT LICENSE
 at the archive root; extract it outside the project before integrating its contents.
 The GitHub source ZIP includes product documentation and the worked example as well.
@@ -473,8 +473,8 @@ Visible ownership or lifecycle notes MAY be used without YAML.
 The installed protocol's latest stable version is `1.0.0`. Starter distribution versions
 are tracked separately in the root `VERSION` file because packaging changes do not always
 change installed protocol rules. Versioned ZIP names and release tags use `v<VERSION>`.
-The `1.0.1` starter release preserves the 1.0.0 protocol and adds the project-shaped package
-layout, task-based reading guidance, and author/license attribution in installed content.
+The `1.0.2` starter release preserves the 1.0.0 protocol and adds safer update and filename
+migration guidance, plus a dependency-free validator for installed projects.
 The first stable standard changed required files and the history convention relative to
 v0.1. Use the migration steps above when updating a v0.1 installation.
 
@@ -500,7 +500,7 @@ and corrections that preserve requirements increment the patch version.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for maintenance, validation, and package preparation.
 [CHANGELOG.md](CHANGELOG.md) preserves milestones and legacy history from the former internal
-context. The installed protocol remains at 1.0.0; starter distribution 1.0.1 is released independently.
+context. The installed protocol remains at 1.0.0; starter distribution 1.0.2 is released independently.
 Package-building tools are for maintainers and are optional for adopting projects.
 
 ## License

@@ -22,6 +22,8 @@
 - Preserve existing checkbox choices, branch names, and project rules when integrating starter content.
 - Preserve history. Prepend durable product milestones to CHANGELOG.md; omit routine session bookkeeping.
 - Validate local links, index entries, obsolete references, and package contents after coherent changes.
+- Run scripts/validate-context.ps1 on both starters and the example after changing context protocol or names.
+- New or changed update guidance must preserve verifiable choices and leave unknown choices undecided.
 - Follow developer delivery instructions. These rules do not authorize commits, pushes, tags, or releases.
 
 ## Repository Design Preferences

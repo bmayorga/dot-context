@@ -42,6 +42,12 @@ Preserve checkbox selections, branch names, and local configuration when updatin
 template. Only the developer may instruct changes to those settings. The defaults apply
 to a new installation and must not reset an existing project's choices.
 
+When updating, preserve existing selections and branch names exactly. Carry a preference
+forward only when the developer's choice is verifiable; an inherited starter default alone
+does not prove a developer choice. If the preference is missing or its origin is unclear,
+do not copy a new default or write `[ ]` (which means disabled). Leave it undecided and ask
+the developer before writing a selection.
+
 ## Design Recommendations
 
 Checked items are enabled recommendations. Unchecked items are disabled preferences.
@@ -206,6 +212,24 @@ include these instructions in every new document. If an existing document lacks 
 add an accurate header within the authorized work, or report unclear ownership.
 Follow declared synchronization rules before editing externally maintained material.
 Register the document in this README with its reading and maintenance triggers.
+
+### Renaming Existing Context Files
+
+Uppercase descriptive `.md` names are recommended. If the developer retains a legacy name,
+keep its actual name in this index and update links to it. Do not duplicate content to change
+capitalization. Check ownership and synchronization rules before renaming external documents.
+
+Before renaming, find references in Markdown links, this index, AGENTS.md, STATUS.md, and active
+plans. Preserve content and history, update references in the same change, and never overwrite
+an existing destination. On Windows, use a unique intermediate name for a case-only Git rename:
+
+```powershell
+git mv .context/old-name.md .context/old-name.rename-tmp
+git mv .context/old-name.rename-tmp .context/OLD-NAME.md
+```
+
+Then verify the diff, index, active references, and search results. Keep old names only in clearly
+historical notes.
 
 ### Planning Lifecycle
 

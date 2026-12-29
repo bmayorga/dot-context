@@ -12,6 +12,12 @@ compatible with 1.0.0.
 
 ## Unreleased
 
+### 2026-12-27 — Safer Existing-Project Updates
+
+Clarified how updates preserve only verifiable preferences, how to handle legacy file names
+including Windows case-only renames, and added a dependency-free validator for installed
+projects, starters, and the worked example.
+
 ### 2026-12-27 — Starter Attribution
 
 Added author attribution and the MIT license notice to both installed context READMEs so

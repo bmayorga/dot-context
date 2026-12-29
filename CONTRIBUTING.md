@@ -33,9 +33,12 @@ Before delivering a coherent change:
 4. Confirm Light has the two required context files and Complete has those plus seven references.
 5. Confirm shared required documents, six design defaults, workflow defaults, and AGENTS routing agree.
 6. Search maintained content for stale paths to removed documents. Historical prose retains its original meaning.
-7. Build the archives and verify AGENTS.md and .context are at the archive root, with all hidden-directory files,
+7. Run `pwsh -File scripts/validate-context.ps1 -ProjectPath starter-light`, then repeat for
+   `starter-complete` and `examples/workflow`. If a rename occurred, pass every old name with
+   `-RenamedFrom` and confirm there are no stale references.
+8. Build the archives and verify AGENTS.md and .context are at the archive root, with all hidden-directory files,
    the MIT LICENSE, and no source-repository documentation or examples.
-8. Check diff whitespace and preserve the product history.
+9. Check diff whitespace and preserve the product history.
 
 ## Build Starter Archives
 

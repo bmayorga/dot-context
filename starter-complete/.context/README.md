@@ -52,6 +52,12 @@ Preserve checkbox selections, branch names, and local configuration when updatin
 template. Only the developer may instruct changes to those settings. The defaults apply
 to a new installation and must not reset an existing project's choices.
 
+During an update, preserve existing selections and branch names exactly. Carry a preference
+forward only when the developer's choice is verifiable; a checkbox inherited from an earlier
+starter default does not by itself prove a developer choice. If the preference is missing or
+its origin is unclear, do not copy the new default or write `[ ]` (which means disabled).
+Leave that setting undecided and ask the developer before writing a selection.
+
 ## Design Recommendations
 
 Checked items are enabled recommendations. Unchecked items are disabled preferences.
@@ -216,6 +222,29 @@ include these instructions in every new document. If an existing document lacks 
 add an accurate header within the authorized work, or report unclear ownership.
 Follow declared synchronization rules before editing externally maintained material.
 Register the document in this README with its reading and maintenance triggers.
+
+### Renaming Existing Context Files
+
+Uppercase descriptive `.md` names are recommended. Before renaming, check whether the
+file is externally maintained or has a declared synchronization process. If the developer
+chooses to retain a legacy name, keep that real name in this index and update links to it;
+do not create a second copy just to change capitalization.
+
+For a rename, first list every reference in Markdown links, this index, AGENTS.md,
+STATUS.md, and active plans. Update each reference in the same change and preserve the
+file's contents and history. Do not overwrite an existing destination. Use version control
+and verify the recorded rename and changed references before finishing.
+
+On Windows, a case-only rename may be missed by the working tree. Use a unique intermediate
+name in the same directory, then rename it to the final spelling:
+
+```powershell
+git mv .context/old-name.md .context/old-name.rename-tmp
+git mv .context/old-name.rename-tmp .context/OLD-NAME.md
+```
+
+Confirm the destination did not exist first. Then update links and verify the diff, index,
+and active references. Keep historical mentions only when clearly marked as history.
 
 ### Planning Lifecycle
 

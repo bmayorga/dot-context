@@ -137,6 +137,10 @@ permission. Full interpretation and workflow rules live in each installed README
 
 Inspect the project before copying. Create missing documents, merge protocol improvements,
 and preserve developer selections, branch names, current state, history, and local extensions.
+Preserve existing selections and branch names exactly. Carry a preference forward only when
+the developer's choice is verifiable; an inherited starter default alone is not proof. If a
+choice is absent or its origin is unclear, do not copy a starter default or write `[ ]` (which
+means disabled). Leave it undecided and ask the developer before writing a selection.
 If AGENTS.md still requires reading the context README or STATUS.md on every task,
 replace that routing block with the current version while preserving project rules.
 Condense existing status entries around their next steps. Move any unique details into
@@ -150,6 +154,46 @@ AGENTS.md. Resolve conflicting choices with the developer and repair affected li
 Changing between Light and Complete does not reset configuration or remove existing
 project documents. Add relevant references and index rows intentionally.
 Existing projects installed from v1.0.0 templates keep the same .context and AGENTS destinations.
+
+### Renaming Legacy Context Files
+
+Uppercase descriptive `.md` names are recommended. A developer may keep a legacy name;
+in that case the context index must use the real filename and links must resolve to it.
+Do not make a duplicate just to change capitalization. Check ownership and synchronization
+rules before renaming externally maintained content.
+
+Before a rename, locate references in Markdown links, the context index, AGENTS.md, STATUS.md,
+and active plans. Update them in the same change, preserving contents and history. Check that
+the destination does not already exist. On Windows, use a unique intermediate path for a
+case-only Git rename so the worktree records it reliably:
+
+```powershell
+git mv .context/old-name.md .context/old-name.rename-tmp
+git mv .context/old-name.rename-tmp .context/OLD-NAME.md
+```
+
+Then update links, index entries, AGENTS references, and active status/plan links. Verify the
+Git diff and search for the old name. Keep historical mentions only when labeled as history.
+
+## Validate an Installed Project
+
+The repository includes a dependency-free PowerShell validator. From the distribution
+repository, run it against the installed project:
+
+```powershell
+pwsh -File scripts/validate-context.ps1 -ProjectPath C:\path\to\project
+```
+
+It checks the required files, exact agreement between `.context/` Markdown files and the
+README index, local links and heading anchors, and AGENTS.md routing to README and STATUS.
+After renaming a file, also pass each former name to detect stale references:
+
+```powershell
+pwsh -File scripts/validate-context.ps1 -ProjectPath C:\path\to\project -RenamedFrom old-name.md
+```
+
+Run the same validator from this repository root against `starter-light`, `starter-complete`,
+and `examples/workflow` before changing or distributing those contents.
 
 ## Adding Documents Later
 
@@ -181,6 +225,9 @@ A self-contained installed README lets a project evolve its context independentl
 distribution repository. Specialized references and planning hierarchies remain optional.
 AGENTS provides discovery while retaining project-specific rules; configuration stays in
 the context README and does not establish implemented architecture or delivery authority.
+Updates preserve only verifiable choices; new defaults require an explicit developer choice.
+Legacy file names remain usable when the index and links reflect their actual paths. A small
+validator makes installation and rename checks repeatable without adding dependencies.
 
 ## Standard Rules
 
@@ -387,12 +434,21 @@ The distribution repository documents this option without adopting it.
 ### Updating Existing Installations
 
 Assistants MUST preserve project-owned configuration while updating the context protocol.
+They MUST preserve selections and branch names exactly. They MUST carry a preference forward
+only when the developer's choice is verifiable; the presence of an inherited starter default
+alone is not proof of a developer choice. If a choice is absent or unclear, assistants MUST
+leave it undecided and ask the developer before writing a selection. An unchecked box means
+disabled and MUST NOT stand in for undecided.
 An existing context checklist or branch workflow in AGENTS.md SHOULD be moved to
 .context/README.md with its exact selections, branch names, and local extensions. Verify
 preservation before removing the context-owned duplicate. Independently maintained project
 rules stay in AGENTS.md; unresolved conflicts must be reported to the developer.
 Validate the routing block and affected links after migration. Defaults MUST NOT reset
-local choices, and the protocol SHOULD have one active source of truth.
+local choices, and the protocol SHOULD have one active source of truth. When a legacy
+filename is retained, the index MUST reflect its actual path. A rename MUST preserve
+contents and history, update links, the index, AGENTS.md, STATUS.md, and active plans, and
+MUST NOT overwrite an existing destination. On case-insensitive worktrees, use a unique
+intermediate name for case-only renames and verify the resulting diff and references.
 
 ### Frontmatter
 
